@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alex Chen · Portfolio</title>
+  <meta name="description" content="Full-Stack Developer & Creative Coder">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- 背景粒子 -->
+<canvas id="bg-canvas"></canvas>
+
+<div class="page-content">
+
+  <!-- ====================================================
+       导航栏
+  ==================================================== -->
+  <nav>
+    <div class="nav-logo">Allen_9</div>
+    <ul class="nav-links">
+      <li><a href="#hero" class="active">首页</a></li>
+      <li><a href="#about">关于</a></li>
+      <li><a href="#team">团队</a></li>
+      <li><a href="#photos">相册</a></li>
+      <li><a href="#music">音乐</a></li>
+      <li><a href="#videos">视频</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="admin/index.html" class="btn-admin">⚙ 管理后台</a>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ====================================================
+       Hero 英雄区
+  ==================================================== -->
+  <div id="hero">
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-orb hero-orb-3"></div>
+
+    <div class="hero-inner">
+      <div class="hero-avatar-wrap">
+        <img id="hero-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=alex&backgroundColor=b6e3f4" alt="Avatar" class="hero-avatar">
+        <div class="hero-badge"></div>
+      </div>
+
+      <h1 class="hero-title">
+        Hello, I'm <span class="gradient-text" id="hero-name">Alex Chen</span>
+      </h1>
+      <p class="hero-role" id="hero-role">Full-Stack Developer & Creative Coder</p>
+      <div class="hero-school" id="hero-school">🎓 Tsinghua University · Computer Science</div>
+      <p class="hero-bio" id="hero-bio">热爱技术与艺术的交叉地带，专注于构建优雅、高性能的 Web 应用。</p>
+
+      <div class="hero-actions">
+        <a href="#about" class="btn-primary">了解更多</a>
+        <a href="#photos" class="btn-secondary">查看作品</a>
+      </div>
+
+      <div class="hero-socials" id="hero-socials"></div>
+    </div>
+
+    <div class="scroll-indicator">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 5v14M5 12l7 7 7-7"/>
+      </svg>
+      <span>向下滚动</span>
+    </div>
+  </div>
+
+  <!-- ====================================================
+       关于 / 爱好
+  ==================================================== -->
+  <section id="about">
+    <div class="section-header reveal">
+      <div class="section-tag">About Me</div>
+      <h2 class="section-title">我的爱好与兴趣</h2>
+      <p class="section-desc">生活不止代码，热爱才是最好的驱动力</p>
+    </div>
+    <div class="hobbies-grid reveal" id="hobbies-list"></div>
+  </section>
+
+  <!-- ====================================================
+       团队成员
+  ==================================================== -->
+  <section id="team">
+    <div class="section-header reveal">
+      <div class="section-tag">Our Team</div>
+      <h2 class="section-title">团队成员</h2>
+      <p class="section-desc">一群热爱技术、追求卓越的年轻人</p>
+    </div>
+    <div class="team-grid" id="team-grid"></div>
+  </section>
+
+  <!-- ====================================================
+       照片轮播
+  ==================================================== -->
+  <div id="photos" style="padding: 100px 0;">
+    <div class="section-header reveal" style="padding: 0 2rem; text-align:center; margin-bottom:2.5rem;">
+      <div class="section-tag">Gallery</div>
+      <h2 class="section-title">相册</h2>
+      <p class="section-desc">用镜头记录生活的美好瞬间</p>
+    </div>
+
+    <!-- 分类筛选 -->
+    <div id="photo-filters" class="photo-filter"></div>
+
+    <!-- 轮播 -->
+    <div style="padding: 0 2rem;">
+      <div class="slider-container">
+        <div class="slider-track" id="slider-track"></div>
+      </div>
+      <div class="slider-nav">
+        <button class="slider-btn" onclick="prevSlide()">&#8592;</button>
+        <div class="slider-dots" id="slider-dots"></div>
+        <button class="slider-btn" onclick="nextSlide()">&#8594;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================
+       音乐播放器
+  ==================================================== -->
+  <section id="music">
+    <div class="section-header reveal">
+      <div class="section-tag">Music</div>
+      <h2 class="section-title">音乐播放器</h2>
+      <p class="section-desc">聆听我最爱的旋律</p>
+    </div>
+
+    <div class="music-layout reveal">
+      <!-- 播放器主体 -->
+      <div class="glass-card music-player-main">
+        <!-- 唱片 -->
+        <div class="vinyl-container">
+          <div class="vinyl" id="vinyl">
+            <div class="vinyl-disc">
+              <img src="https://picsum.photos/seed/music1/300/300" id="vinyl-cover" alt="Cover">
+            </div>
+            <div class="vinyl-center"></div>
+          </div>
+          <div class="vinyl-needle off"></div>
+        </div>
+
+        <!-- 音乐信息 -->
+        <div class="music-info">
+          <div class="music-title" id="player-title">Clair de Lune</div>
+          <div class="music-artist" id="player-artist">Claude Debussy</div>
+        </div>
+
+        <!-- 频谱可视化 -->
+        <div class="visualizer" id="visualizer"></div>
+
+        <!-- 进度条 -->
+        <div class="music-progress-area" style="width:100%">
+          <div class="progress-times">
+            <span id="player-current">0:00</span>
+            <span id="player-duration">0:00</span>
+          </div>
+          <div class="progress-bar-wrap" id="player-progress">
+            <div class="progress-bar-fill" id="progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- 控制 -->
+        <div class="music-controls">
+          <button class="ctrl-btn" id="btn-shuffle" onclick="toggleShuffle()" title="随机播放">⇄</button>
+          <button class="ctrl-btn" onclick="prevTrack()" title="上一首">⏮</button>
+          <button class="play-btn" id="btn-play" onclick="togglePlay()">▶</button>
+          <button class="ctrl-btn" onclick="nextTrack()" title="下一首">⏭</button>
+          <button class="ctrl-btn" id="btn-repeat" onclick="toggleRepeat()" title="循环">↻</button>
+        </div>
+
+        <!-- 音量 -->
+        <div class="volume-area" style="width:100%">
+          <span class="volume-icon">🔊</span>
+          <input type="range" class="volume-slider" id="volume-slider" min="0" max="100" value="70">
+        </div>
+      </div>
+
+      <!-- 播放列表 -->
+      <div class="glass-card playlist">
+        <div class="playlist-header">播放列表</div>
+        <div id="playlist-items"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       视频网格
+  ==================================================== -->
+  <section id="videos">
+    <div class="section-header reveal">
+      <div class="section-tag">Videos</div>
+      <h2 class="section-title">视频集锦</h2>
+      <p class="section-desc">记录生活，分享精彩</p>
+    </div>
+    <div class="video-grid" id="video-grid"></div>
+  </section>
+
+  <!-- ====================================================
+       页脚
+  ==================================================== -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">Allen_9</div>
+      <p class="footer-text">
+        用 ❤️ 构建 · &copy; 2026 Allen_9 ·
+        <a href="admin/index.html">管理后台</a>
+      </p>
+    </div>
+  </footer>
+
+</div><!-- /page-content -->
+
+<!-- ====================================================
+     灯箱
+==================================================== -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <button class="lightbox-arrow prev" onclick="lightboxPrev()">&#8592;</button>
+  <img class="lightbox-img" id="lb-img" src="" alt="">
+  <button class="lightbox-arrow next" onclick="lightboxNext()">&#8594;</button>
+  <div class="lightbox-info">
+    <div class="lightbox-caption" id="lb-caption"></div>
+    <div class="lightbox-category" id="lb-category"></div>
+  </div>
+</div>
+
+<!-- ====================================================
+     视频模态框
+==================================================== -->
+<div class="video-modal" id="video-modal">
+  <div class="video-modal-inner">
+    <button class="video-modal-close" onclick="closeVideo()">✕</button>
+    <video id="modal-video" controls></video>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

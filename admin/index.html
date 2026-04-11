@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>管理后台 · Portfolio Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+<div class="admin-layout">
+
+  <!-- 侧边栏 -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      Portfolio Admin
+      <span>内容管理系统</span>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-group-label">概览</div>
+      <button class="sidebar-item active" data-panel="dashboard"><span class="sidebar-icon">📊</span> 仪表盘</button>
+      <div class="nav-group-label">内容管理</div>
+      <button class="sidebar-item" data-panel="profile"><span class="sidebar-icon">👤</span> 个人资料</button>
+      <button class="sidebar-item" data-panel="team"><span class="sidebar-icon">👥</span> 团队成员</button>
+      <button class="sidebar-item" data-panel="photos"><span class="sidebar-icon">📷</span> 照片管理</button>
+      <button class="sidebar-item" data-panel="music"><span class="sidebar-icon">🎵</span> 音乐管理</button>
+      <button class="sidebar-item" data-panel="videos"><span class="sidebar-icon">🎬</span> 视频管理</button>
+      <div class="nav-group-label">系统</div>
+      <button class="sidebar-item" onclick="resetAllData()"><span class="sidebar-icon">🔄</span> 重置数据</button>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="../index.html" class="back-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        返回前台
+      </a>
+    </div>
+  </aside>
+
+  <!-- 主内容区 -->
+  <main class="admin-main">
+    <header class="admin-header">
+      <div>
+        <div class="page-title" id="admin-page-title">仪表盘</div>
+        <div class="page-subtitle" id="admin-page-sub">概览与快速操作</div>
+      </div>
+      <div class="header-actions">
+        <a href="../index.html" target="_blank" class="btn btn-ghost">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+          预览前台
+        </a>
+      </div>
+    </header>
+
+    <!-- 仪表盘 -->
+    <div class="admin-panel active" id="panel-dashboard">
+      <div class="stats-grid" id="dash-stats"></div>
+      <div style="margin-top:1.5rem">
+        <div style="font-size:.85rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:1rem">快速入口</div>
+        <div id="dash-recent"></div>
+      </div>
+    </div>
+
+    <!-- 个人资料 -->
+    <div class="admin-panel" id="panel-profile">
+      <div style="max-width:760px">
+        <div class="form-section">
+          <div class="form-section-title">基本信息</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>姓名 / 团队名</label>
+              <input type="text" id="pf-name" placeholder="Alex Chen">
+            </div>
+            <div class="form-group">
+              <label>职位 / 标语</label>
+              <input type="text" id="pf-role" placeholder="Full-Stack Developer">
+            </div>
+            <div class="form-group full">
+              <label>学校信息</label>
+              <input type="text" id="pf-school" placeholder="清华大学 · 计算机科学 · 2024届">
+            </div>
+            <div class="form-group full">
+              <label>头像</label>
+              <div class="media-upload-wrap">
+                <img id="pf-avatar-preview" class="avatar-preview" src="" alt="预览">
+                <div class="media-upload-right">
+                  <input type="text" id="pf-avatar" placeholder="粘贴图片 URL..." oninput="syncPreview('pf-avatar','pf-avatar-preview','img')">
+                  <div class="upload-divider"><span>或</span></div>
+                  <label class="btn btn-ghost btn-sm upload-label">
+                    📁 选择本地图片
+                    <input type="file" accept="image/*" style="display:none" onchange="localFile(this,'pf-avatar','pf-avatar-preview','img')">
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div class="form-group full">
+              <label>个人简介</label>
+              <textarea id="pf-bio" rows="3" placeholder="介绍一下自己..."></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="form-section">
+          <div class="form-section-title">爱好标签</div>
+          <div id="pf-hobbies"></div>
+          <button class="btn btn-ghost btn-sm" onclick="addHobby()" style="margin-top:.75rem">+ 添加爱好</button>
+        </div>
+        <div class="form-section">
+          <div class="form-section-title">社交链接</div>
+          <div id="pf-socials"></div>
+          <button class="btn btn-ghost btn-sm" onclick="addSocial()" style="margin-top:.75rem">+ 添加链接</button>
+        </div>
+        <div style="display:flex;gap:.75rem;padding-top:.5rem">
+          <button class="btn btn-gradient" onclick="saveProfile()">💾 保存更改</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 团队成员 -->
+    <div class="admin-panel" id="panel-team">
+      <div style="display:flex;justify-content:flex-end;margin-bottom:1.25rem">
+        <button class="btn btn-gradient" onclick="editTeamMember(-1)">+ 添加成员</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>头像</th><th>姓名</th><th>职位</th><th>介绍</th><th>技能</th><th>操作</th></tr></thead>
+          <tbody id="team-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 照片管理 -->
+    <div class="admin-panel" id="panel-photos">
+      <div style="display:flex;justify-content:flex-end;margin-bottom:1.25rem">
+        <button class="btn btn-gradient" onclick="editPhoto(-1)">+ 添加照片</button>
+      </div>
+      <div class="cards-grid" id="photos-grid"></div>
+    </div>
+
+    <!-- 音乐管理 -->
+    <div class="admin-panel" id="panel-music">
+      <div style="display:flex;justify-content:flex-end;margin-bottom:1.25rem">
+        <button class="btn btn-gradient" onclick="editMusic(-1)">+ 添加曲目</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>封面</th><th>曲名</th><th>艺术家</th><th>时长</th><th>音频</th><th>操作</th></tr></thead>
+          <tbody id="music-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 视频管理 -->
+    <div class="admin-panel" id="panel-videos">
+      <div style="display:flex;justify-content:flex-end;margin-bottom:1.25rem">
+        <button class="btn btn-gradient" onclick="editVideo(-1)">+ 添加视频</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>封面</th><th>标题</th><th>描述</th><th>时长</th><th>操作</th></tr></thead>
+          <tbody id="videos-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ============================================================
+     Modals
+============================================================ -->
+
+<!-- 团队成员 Modal -->
+<div class="modal-overlay" id="team-modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">团队成员信息</div>
+      <button class="modal-close" onclick="closeModal('team-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>姓名</label>
+          <input type="text" id="tm-name" placeholder="成员姓名">
+        </div>
+        <div class="form-group">
+          <label>职位</label>
+          <input type="text" id="tm-role" placeholder="前端开发">
+        </div>
+        <div class="form-group full">
+          <label>头像</label>
+          <div class="media-upload-wrap">
+            <img id="tm-avatar-preview" class="avatar-preview" src="" alt="预览">
+            <div class="media-upload-right">
+              <input type="text" id="tm-avatar" placeholder="粘贴图片 URL..." oninput="syncPreview('tm-avatar','tm-avatar-preview','img')">
+              <div class="upload-divider"><span>或</span></div>
+              <label class="btn btn-ghost btn-sm upload-label">
+                📁 选择本地图片
+                <input type="file" accept="image/*" style="display:none" onchange="localFile(this,'tm-avatar','tm-avatar-preview','img')">
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="form-group full">
+          <label>个人介绍</label>
+          <textarea id="tm-desc" rows="3" placeholder="简短介绍..."></textarea>
+        </div>
+        <div class="form-group full">
+          <label>技能标签 (逗号分隔)</label>
+          <input type="text" id="tm-skills" placeholder="React, Node.js, TypeScript">
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('team-modal')">取消</button>
+      <button class="btn btn-gradient" id="tm-save">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 照片 Modal -->
+<div class="modal-overlay" id="photo-modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">照片信息</div>
+      <button class="modal-close" onclick="closeModal('photo-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group full">
+          <label>图片</label>
+          <div class="media-upload-wrap">
+            <img id="ph-url-preview" class="media-preview-img" src="" alt="预览">
+            <div class="media-upload-right">
+              <input type="text" id="ph-url" placeholder="粘贴图片 URL..." oninput="syncPreview('ph-url','ph-url-preview','img')">
+              <div class="upload-divider"><span>或</span></div>
+              <label class="btn btn-ghost btn-sm upload-label">
+                📁 选择本地图片
+                <input type="file" accept="image/*" style="display:none" onchange="localFile(this,'ph-url','ph-url-preview','img')">
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>说明</label>
+          <input type="text" id="ph-caption" placeholder="城市夜景">
+        </div>
+        <div class="form-group">
+          <label>分类</label>
+          <input type="text" id="ph-category" placeholder="城市 / 自然 / 建筑">
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('photo-modal')">取消</button>
+      <button class="btn btn-gradient" id="ph-save">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 音乐 Modal -->
+<div class="modal-overlay" id="music-modal-overlay">
+  <div class="modal" style="max-width:600px">
+    <div class="modal-header">
+      <div class="modal-title">音乐曲目信息</div>
+      <button class="modal-close" onclick="closeModal('music-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>曲名</label>
+          <input type="text" id="mu-title" placeholder="曲名">
+        </div>
+        <div class="form-group">
+          <label>艺术家</label>
+          <input type="text" id="mu-artist" placeholder="艺术家">
+        </div>
+        <div class="form-group">
+          <label>时长</label>
+          <input type="text" id="mu-duration" placeholder="3:45">
+        </div>
+        <div class="form-group full">
+          <label>封面图</label>
+          <div class="media-upload-wrap">
+            <img id="mu-cover-preview" class="avatar-preview" src="" alt="预览">
+            <div class="media-upload-right">
+              <input type="text" id="mu-cover" placeholder="粘贴封面图 URL..." oninput="syncPreview('mu-cover','mu-cover-preview','img')">
+              <div class="upload-divider"><span>或</span></div>
+              <label class="btn btn-ghost btn-sm upload-label">
+                📁 选择本地封面图
+                <input type="file" accept="image/*" style="display:none" onchange="localFile(this,'mu-cover','mu-cover-preview','img')">
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="form-group full">
+          <label>音频文件</label>
+          <div class="media-upload-wrap media-upload-wrap--audio">
+            <div class="audio-preview-wrap">
+              <audio id="mu-url-preview" controls style="width:100%;display:none"></audio>
+              <div id="mu-url-placeholder" class="media-placeholder">🎵 暂未选择音频</div>
+            </div>
+            <div class="media-upload-right">
+              <input type="text" id="mu-url" placeholder="粘贴音频 URL (.mp3)..." oninput="syncPreview('mu-url','mu-url-preview','audio')">
+              <div class="upload-divider"><span>或</span></div>
+              <label class="btn btn-ghost btn-sm upload-label">
+                📁 选择本地音频
+                <input type="file" accept="audio/*" style="display:none" onchange="localFile(this,'mu-url','mu-url-preview','audio')">
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('music-modal')">取消</button>
+      <button class="btn btn-gradient" id="mu-save">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 视频 Modal -->
+<div class="modal-overlay" id="video-modal-admin-overlay">
+  <div class="modal" style="max-width:640px">
+    <div class="modal-header">
+      <div class="modal-title">视频信息</div>
+      <button class="modal-close" onclick="closeModal('video-modal-admin')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>标题</label>
+          <input type="text" id="vi-title" placeholder="视频标题">
+        </div>
+        <div class="form-group">
+          <label>时长</label>
+          <input type="text" id="vi-duration" placeholder="2:30">
+        </div>
+        <div class="form-group full">
+          <label>描述</label>
+          <input type="text" id="vi-desc" placeholder="视频简介">
+        </div>
+        <div class="form-group full">
+          <label>封面图</label>
+          <div class="media-upload-wrap">
+            <img id="vi-cover-preview" class="media-preview-img" src="" alt="预览">
+            <div class="media-upload-right">
+              <input type="text" id="vi-cover" placeholder="粘贴封面图 URL..." oninput="syncPreview('vi-cover','vi-cover-preview','img')">
+              <div class="upload-divider"><span>或</span></div>
+              <label class="btn btn-ghost btn-sm upload-label">
+                📁 选择本地封面图
+                <input type="file" accept="image/*" style="display:none" onchange="localFile(this,'vi-cover','vi-cover-preview','img')">
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="form-group full">
+          <label>视频文件</label>
+          <div class="media-upload-wrap media-upload-wrap--video">
+            <div class="video-preview-wrap">
+              <video id="vi-url-preview" controls style="width:100%;border-radius:8px;display:none"></video>
+              <div id="vi-url-placeholder" class="media-placeholder">🎬 暂未选择视频</div>
+            </div>
+            <div class="media-upload-right">
+              <input type="text" id="vi-url" placeholder="粘贴视频 URL (.mp4)..." oninput="syncPreview('vi-url','vi-url-preview','video')">
+              <div class="upload-divider"><span>或</span></div>
+              <label class="btn btn-ghost btn-sm upload-label">
+                📁 选择本地视频
+                <input type="file" accept="video/*" style="display:none" onchange="localFile(this,'vi-url','vi-url-preview','video')">
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('video-modal-admin')">取消</button>
+      <button class="btn btn-gradient" id="vi-save">保存</button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/data.js"></script>
+<script src="../js/admin.js"></script>
+</body>
+</html>
