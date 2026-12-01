@@ -80,26 +80,7 @@ DEFAULT_DATA = {
          "cover": "https://picsum.photos/seed/music5/300/300",
          "url": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3", "duration": "4:55"}
     ],
-    "videos": [
-        {"id": 1, "title": "城市延时摄影", "desc": "24小时城市脉动记录",
-         "cover": "https://picsum.photos/seed/vid1/640/360",
-         "url": "https://www.w3schools.com/html/mov_bbb.mp4", "duration": "2:30"},
-        {"id": 2, "title": "自然风光集锦", "desc": "四季山川美景",
-         "cover": "https://picsum.photos/seed/vid2/640/360",
-         "url": "https://www.w3schools.com/html/mov_bbb.mp4", "duration": "3:15"},
-        {"id": 3, "title": "代码背后的故事", "desc": "一个项目诞生的历程",
-         "cover": "https://picsum.photos/seed/vid3/640/360",
-         "url": "https://www.w3schools.com/html/mov_bbb.mp4", "duration": "5:00"},
-        {"id": 4, "title": "音乐创作 Vlog", "desc": "记录一首歌的诞生",
-         "cover": "https://picsum.photos/seed/vid4/640/360",
-         "url": "https://www.w3schools.com/html/mov_bbb.mp4", "duration": "4:20"},
-        {"id": 5, "title": "旅行片段·京都", "desc": "漫步古都的一天",
-         "cover": "https://picsum.photos/seed/vid5/640/360",
-         "url": "https://www.w3schools.com/html/mov_bbb.mp4", "duration": "3:45"},
-        {"id": 6, "title": "团队日常", "desc": "我们的工作与生活",
-         "cover": "https://picsum.photos/seed/vid6/640/360",
-         "url": "https://www.w3schools.com/html/mov_bbb.mp4", "duration": "2:00"}
-    ]
+    "videos": []
 }
 
 def load_data():
