@@ -15,10 +15,10 @@ DATA_FILE = ROOT / "data.json"
 # ── 初始默认数据 ───────────────────────────────────────────────
 DEFAULT_DATA = {
     "profile": {
-        "name": "Alex Chen",
+        "name": "Allen",
         "role": "Full-Stack Developer & Creative Coder",
         "school": "Tsinghua University · Computer Science · Class of 2024",
-        "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=alex&backgroundColor=b6e3f4",
+        "avatar": "images/avatar.jpg",
         "bio": "热爱技术与艺术的交叉地带，专注于构建优雅、高性能的 Web 应用。喜欢用代码诠释创意，用设计传递情感。",
         "hobbies": [
             {"icon": "🎵", "label": "音乐制作"},

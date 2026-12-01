@@ -93,7 +93,7 @@ function updateMediaPreview(previewId, src, type) {
   const el = document.getElementById(previewId);
   if (!el) return;
   if (type === 'img') {
-    el.src = src || '';
+    el.src = src ? new URL(src, DB.baseUrl).href : '';
   } else if (type === 'audio') {
     const placeholder = document.getElementById(previewId.replace('-preview', '-placeholder'));
     if (src) {
