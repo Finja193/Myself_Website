@@ -16,10 +16,10 @@ DATA_FILE = ROOT / "data.json"
 DEFAULT_DATA = {
     "profile": {
         "name": "Allen",
-        "role": "Full-Stack Developer & Creative Coder",
-        "school": "Tsinghua University · Computer Science · Class of 2024",
+        "role": "小侯同学yyds !!!",
+        "school": "深圳职业技术大学",
         "avatar": "images/avatar.jpg",
-        "bio": "热爱技术与艺术的交叉地带，专注于构建优雅、高性能的 Web 应用。喜欢用代码诠释创意，用设计传递情感。",
+        "bio": "透过手指间看着天，我又回到那老街。",
         "hobbies": [
             {"icon": "🎵", "label": "音乐制作"},
             {"icon": "📷", "label": "摄影"},
